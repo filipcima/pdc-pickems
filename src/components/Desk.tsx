@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import type { FantasyTeam, MatchStat, Results } from "../types";
-import { DESK_CODE } from "../lib/config";
+import { deskCodeOk } from "../lib/config";
 import { ROUND_LABEL, roundsOpen } from "../lib/fantasy";
 import { byId, comparePlayers, players, playerName, rankLabel } from "../lib/field";
 import { REACHED_LABEL } from "../lib/scoring";
@@ -114,16 +114,16 @@ export function Desk({
       <section className="panel">
         <p className="kicker">Stůl</p>
         <h2>Zápis výsledků</h2>
-        <p className="lead">Sem se sahá, když někdo na paláci dohraje. Heslo je 180.</p>
+        <p className="lead">Sem se sahá, když někdo na paláci dohraje.</p>
         <form
           className="name-form"
-          onSubmit={(event) => {
+          onSubmit={async (event) => {
             event.preventDefault();
-            if (code.trim() === DESK_CODE) {
+            if (await deskCodeOk(code)) {
               sessionStorage.setItem("oche-desk", "open");
               setOpen(true);
             } else {
-              setMessage("Tohle není 180.");
+              setMessage("Špatné heslo.");
             }
           }}
         >

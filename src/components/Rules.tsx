@@ -121,7 +121,7 @@ export function Rules({ onDesk }: { onDesk: () => void }) {
 
       <h3>Stůl</h3>
       <p>
-        Výsledky píše kdokoli od vás, jak zápasy končí. Heslo stolu je <strong>180</strong>. Není to zámek, jen ať se
+        Výsledky píše kdokoli od vás, jak zápasy končí. Stůl je pod heslem. Není to zámek, jen ať se
         tabule nepřepíše omylem.
       </p>
       <button type="button" className="ghost" onClick={onDesk}>
