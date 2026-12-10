@@ -272,6 +272,8 @@ input:focus, select:focus, button:focus-visible {
 .slot strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .slot.on { border-style: solid; border-color: var(--brass); background: rgba(228, 177, 90, 0.14); }
 .slot.quiet { opacity: 0.7; }
+.panel.claim { margin-top: 0; border-color: var(--brass); }
+.panel.claim p { margin: 0; }
 .chip.score { min-width: 64px; font-family: Fraunces, serif; font-size: 1.2rem; padding: 12px 14px; }
 .story { display: grid; gap: 8px; margin: 16px 0; }
 .story h3 { margin-top: 4px; }

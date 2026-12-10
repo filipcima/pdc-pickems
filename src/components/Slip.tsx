@@ -6,7 +6,7 @@ import { byId, playerName, players } from "../lib/field";
 import { randomPicks } from "../lib/picks";
 import { REACHED_LABEL, underdogPoints } from "../lib/scoring";
 import { CZECHS, LOSER_SETS, setScore } from "../lib/stories";
-import { humanError } from "../lib/text";
+import { humanError, nameKey } from "../lib/text";
 import { Bracket } from "./Bracket";
 import { PlayerFace } from "./bits";
 import { Picker } from "./Picker";
@@ -119,6 +119,17 @@ export function SlipView({
   const [clash, setClash] = useState<string | null>(null);
   const booted = useRef(false);
   const mine = slips.find((slip) => slip.token === token);
+  const sameName = name.trim().length >= 2 ? slips.find((slip) => slip.token !== token && nameKey(slip.name) === nameKey(name)) : undefined;
+
+  function claim(slip: SlipRow) {
+    rememberToken(slip.token);
+    onToken(slip.token);
+    sessionStorage.removeItem(DRAFT_KEY);
+    apply(fromSlip(slip));
+    setClash(null);
+    setMessage(null);
+    setMode("receipt");
+  }
 
   function apply(draft: Draft) {
     setStep(draft.step);
@@ -377,6 +388,12 @@ export function SlipView({
             Přezdívka, klidně prázdná
             <input value={nickname} maxLength={32} onChange={(event) => setNickname(event.target.value)} placeholder="Double or beer" />
           </label>
+          {sameName && (
+            <div className="panel claim">
+              <p>Lístek „{sameName.name}“ už na tabuli visí. Vyplnil jsi ho na jiném zařízení?</p>
+              <button type="button" className="plaque" onClick={() => claim(sameName)}>To jsem já, načíst můj lístek</button>
+            </div>
+          )}
           <button type="button" className="ghost" onClick={roll}>Hoď náhodný lísteček</button>
         </form>
       )}

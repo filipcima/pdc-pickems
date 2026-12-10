@@ -13,7 +13,7 @@ import {
   rosterCost,
   scoreTeam,
 } from "../lib/fantasy";
-import { humanError, whenLabel } from "../lib/text";
+import { humanError, nameKey, whenLabel } from "../lib/text";
 import { PlayerFace } from "./bits";
 import { Picker } from "./Picker";
 
@@ -79,6 +79,8 @@ export function Fantasy({
       </div>
       {tab === "tym" ? (
         <TeamDesk
+          key={mine?.token ?? "new"}
+          teams={teams}
           mine={mine}
           slips={slips}
           results={results}
@@ -97,6 +99,7 @@ export function Fantasy({
 }
 
 function TeamDesk({
+  teams,
   mine,
   slips,
   results,
@@ -107,6 +110,7 @@ function TeamDesk({
   remove,
   onDone,
 }: {
+  teams: FantasyTeam[];
   mine: FantasyTeam | undefined;
   slips: Slip[];
   results: Results;
@@ -135,6 +139,8 @@ function TeamDesk({
     setEditing(false);
   }, [mine]);
 
+  const sameName =
+    !mine && name.trim().length >= 2 ? teams.find((team) => team.token !== token && nameKey(team.name) === nameKey(name)) : undefined;
   const spent = rosterCost(roster);
   const rolesDone = rolesComplete(roles, roster);
   const complete = roster.length === ROSTER_SIZE && spent <= BUDGET && rolesDone && name.trim().length >= 2;
@@ -285,6 +291,21 @@ function TeamDesk({
           placeholder="třeba Filip"
         />
       </label>
+      {sameName && (
+        <div className="panel claim">
+          <p>Tým „{sameName.name}“ už na tabuli je. Skládal jsi ho na jiném zařízení?</p>
+          <button
+            type="button"
+            className="plaque"
+            onClick={() => {
+              rememberToken(sameName.token);
+              onToken(sameName.token);
+            }}
+          >
+            To jsem já, načíst můj tým
+          </button>
+        </div>
+      )}
 
       <div className={spent > BUDGET ? "budget over" : "budget"}>
         <span>
